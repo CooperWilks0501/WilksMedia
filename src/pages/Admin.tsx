@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 
 // ponytail: client-side gate only — the password ships in the bundle, so this
 // keeps the panel out of sight, NOT secure. Move to a real server check if it
@@ -46,8 +46,22 @@ export function AdminLogin() {
 // url: embed a live site in an iframe. view: "music" renders the music list.
 const tools: { label: string; url?: string; view?: "music"; to?: string }[] = [
   { label: "Music", view: "music" },
-  { label: "Little DAW", to: "/tools/littledaw" }
+  { label: "Little DAW", to: "/tools/littledaw" },
+  { label: "Health", to: "/health" }
 ];
+
+// /health: the cut plan PDF (public/health.pdf). Only linked from the Tools tab.
+export function HealthPage() {
+  return (
+    <div className="admin-shell tools-shell health-shell">
+      <div className="health-bar">
+        <Link to="/tools" className="tools-tab__item">← Tools</Link>
+        <a href="/health.pdf" target="_blank" rel="noreferrer" className="tools-tab__item">Open PDF</a>
+      </div>
+      <iframe className="health-frame" src="/health.pdf" title="Health plan" />
+    </div>
+  );
+}
 
 // Sub-sections shown under "Music" in the tab. Add a category here + tag sites with `cat`.
 const musicCats: { key: string; label: string }[] = [

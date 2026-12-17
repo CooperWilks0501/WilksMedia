@@ -7,7 +7,7 @@ import { ServicesPage } from "./pages/ServicesPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { AboutPage } from "./pages/AboutPage";
 import { QuotePage } from "./pages/QuotePage";
-import { AdminLogin, ToolsPage } from "./pages/Admin";
+import { AdminLogin, HealthPage, ToolsPage } from "./pages/Admin";
 // Tone.js is ~350kb; keep it out of the marketing bundle.
 const LittleDawPage = lazy(() =>
   import("./pages/LittleDaw").then((m) => ({ default: m.LittleDawPage }))
@@ -75,6 +75,7 @@ export default function App() {
         <Route path="/quote" element={<Layout><QuotePage /></Layout>} />
         <Route path="/admin" element={<AdminLogin />} />
         <Route path="/tools" element={<ToolsPage />} />
+        <Route path="/health" element={<HealthPage />} />
         <Route path="/tools/littledaw" element={<Suspense fallback={null}><LittleDawPage /></Suspense>} />
       </Routes>
     </>
